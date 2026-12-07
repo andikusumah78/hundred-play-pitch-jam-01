@@ -15,6 +15,12 @@ PITCH_LINES = [
     "Each tide deals a new coastline, hidden coves, and a different rival cartographer racing the same shore, so no two maps \u2014 or races \u2014 ever repeat.",
 ]
 
+# The bounty gate: UTF-8 text of 1 to 800 characters, and the brief asks
+# for exactly four lines within 120 words or 800 characters.
+PITCH_CHAR_LIMIT = 800
+PITCH_WORD_LIMIT = 120
+PITCH_LINE_COUNT = 4
+
 DEFAULT_OUTPUT_DIR = "/output"
 
 
@@ -32,10 +38,10 @@ def resolve_output_path():
 def validate_pitch(lines):
     """The gate accepts UTF-8 text of 1 to 800 characters; the bounty
     asks for exactly four lines within 120 words or 800 characters."""
-    assert len(lines) == 4, "pitch must be exactly four lines"
+    assert len(lines) == PITCH_LINE_COUNT, "pitch must be exactly four lines"
     text = "\n".join(lines)
-    assert 1 <= len(text) <= 800, "pitch must be 1-800 characters"
-    assert len(text.split()) <= 120, "pitch must be at most 120 words"
+    assert 1 <= len(text) <= PITCH_CHAR_LIMIT, "pitch must be 1-800 characters"
+    assert len(text.split()) <= PITCH_WORD_LIMIT, "pitch must be at most 120 words"
     assert text == text.strip(), "pitch must not have leading/trailing whitespace"
     assert all(line.strip() for line in lines), "no line may be blank"
     return text
